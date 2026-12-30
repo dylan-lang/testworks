@@ -13,7 +13,7 @@ define function add-times
   let usec = usec1 + usec2;
   if (usec >= 1000000)
     usec := usec - 1000000;
-    sec1 := sec1 + 1;
+    sec := sec + 1;
   end if;
   values(sec, usec)
 end function add-times;
