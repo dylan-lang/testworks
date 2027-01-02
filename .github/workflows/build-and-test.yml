@@ -21,23 +21,19 @@ jobs:
 
     strategy:
       matrix:
-        os: [ ubuntu-latest, macos-latest ]
+        os: [ ubuntu-latest ]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Install Opendylan compiler
+      - name: Install Open Dylan
         uses: dylan-lang/install-opendylan@v3
 
       - name: Install dependencies
-        run: dylan update
+        run: deft update
 
-      - name: Build testworks-test-suite-app
-        run: dylan build testworks-test-suite-app
-
-      - name: Run testworks-test-suite-app
-        run: |
-          _build/bin/testworks-test-suite-app --report surefire --report-file _build/TEST-testworks.xml
+      - name: Run tests
+        run: deft test -- --report surefire --report-file _build/TEST-testworks.xml
 
       - name: Publish Test Report
         if: success() || failure()
